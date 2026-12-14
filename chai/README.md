@@ -76,4 +76,6 @@ The project-level citation metadata is maintained in [`CITATION.cff`](CITATION.c
 
 ## License and publication rights
 
-The project includes the Apache License 2.0 text in [`LICENSE`](LICENSE), and the citation metadata identifies Apache-2.0 for the software package. This should be read as applying to the code and verification materials covered by that license. The manuscript and supplementary publication files contain their own copyright or publisher notices; the repository license should not be taken as overriding those notices. Confirm the applicable rights before reusing publication material or other patent-related content.
+The Apache License 2.0 text in [`LICENSE`](LICENSE) applies only to the original software and verification source files in this project that are identified as being licensed under Apache-2.0. It does **not** license the ISMVL 2027 manuscript, its supplementary publication material, or third-party materials. Those materials remain subject to their own copyright notices, publisher terms, and any applicable publication agreement.
+
+The license statement is not a representation that IEEE copyright has been transferred or that any particular IEEE publication agreement has been signed. Before reusing manuscript or supplementary material, check the applicable rights and notices for the specific file. If a file has no clear license notice, do not assume that the Apache license applies to it.
