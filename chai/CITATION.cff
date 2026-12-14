@@ -1,11 +1,32 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite the paper."
-title: "Chai: verification code and data"
+message: "If you use the Chai software or verification data, please cite this repository and the associated manuscript. Cite a versioned archive or DOI when one is available."
+title: "Chai: Research Code and Verification Data"
 authors:
   - family-names: Cai
     given-names: Guangxian
     orcid: "https://orcid.org/0009-0003-2227-2162"
-repository-code: "https://github.com/bitritware/logic"
-abstract: "Verification code and data for the paper Chai: A Signed Three-Valued Algebra from Parameterized Boolean Negation."
-keywords: ["three-valued logic", "functional completeness", "clones", "balanced ternary", "sign-polynomial operations"]
+repository-code: "https://github.com/bitritware/logic/tree/master/chai"
+abstract: >
+  Research code and verification data for Chai, a signed three-valued
+  algebra on D = {-1, 0, +1}. The ISMVL 2027 manuscript and its
+  reproducibility package are preserved under chai/ISMVL2027.
+  Future Chai research tracks and publications are to be archived
+  separately so that each release remains identifiable.
+keywords:
+  - signed three-valued algebra
+  - three-valued logic
+  - functional completeness
+  - clones
+  - balanced ternary
+  - verification
 license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Chai: A Signed Three-Valued Algebra from Parameterized Boolean Negation"
+  authors:
+    - family-names: Cai
+      given-names: Guangxian
+      orcid: "https://orcid.org/0009-0003-2227-2162"
+  year: 2026
+  url: "https://github.com/bitritware/logic/tree/master/chai/ISMVL2027"
+  notes: "Manuscript prepared for the 2027 IEEE International Symposium on Multiple-Valued Logic (ISMVL 2027)."

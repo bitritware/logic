@@ -14,6 +14,6 @@ python3 -I verify_direction_rotation.py    # v10r3: quarter turn, folding, congr
 python3 -I chai_verify_v1_increments.py ../paper/chai_ismvl2027_v1.tex   # chai_ismvl2027_v1: derivation, printed tables, constructions on every binary function (stdlib only)
 python3 -I check_additions.py              # NOZ chain, adders, T9ID words, split of 127
 python3 -I make_tables.py                  # unary_catalogue.csv, S5_unary_table.tex
-python3 -I make_supplement.py              # chai2026v1_supplement.tex (asserts that all result files are present and passed)
+python3 -I make_supplement.py              # generates chai_ismvl2027_v1_supplement.tex (asserts that all result files are present and passed)
 # pdflatex chai_ismvl2027_v1_supplement.tex (twice) builds the PDF; it is shipped in ../paper/
 sh make_sha.sh                             # SHA256SUMS for every file in this directory
