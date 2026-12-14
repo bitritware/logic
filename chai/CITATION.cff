@@ -11,7 +11,10 @@ abstract: >
   algebra on D = {-1, 0, +1}. The ISMVL 2027 manuscript and its
   reproducibility package are preserved under chai/ISMVL2027.
   Future Chai research tracks and publications are to be archived
-  separately so that each release remains identifiable.
+  separately so that each release remains identifiable. This citation
+  metadata describes the research-code and verification-data project;
+  it does not assign a license to the manuscript or supplementary
+  publication materials.
 keywords:
   - signed three-valued algebra
   - three-valued logic
@@ -19,7 +22,6 @@ keywords:
   - clones
   - balanced ternary
   - verification
-license: Apache-2.0
 preferred-citation:
   type: unpublished
   title: "Chai: A Signed Three-Valued Algebra from Parameterized Boolean Negation"
