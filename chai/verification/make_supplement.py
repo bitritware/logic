@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds chai2026v1_supplement.tex from the result files. Needs the results of the --full run (results.json),
+"""Builds chai_ismvl2027_v1_supplement.tex from the result files. Needs the results of the --full run (results.json),
 results_consts_*.json, unary_catalogue.json and classification_127.csv; it stops with an error if any of them lacks data,
-so an incomplete supplement cannot be produced. Needs also direction_rotation_results.json (verify_direction_rotation.py). Usage: python3 make_supplement.py && pdflatex chai2026v1_supplement.tex (twice)."""
+so an incomplete supplement cannot be produced. Needs also direction_rotation_results.json (verify_direction_rotation.py). Usage: python3 make_supplement.py && pdflatex chai_ismvl2027_v1_supplement.tex (twice)."""
 import json, csv, glob, os, re, itertools
 from itertools import product
 HERE=os.path.dirname(os.path.abspath(__file__)); P=lambda f:os.path.join(HERE,f)
@@ -163,7 +163,7 @@ for nme,mean,t,f in CONN:
     nodes=len(re.findall(r'\b(SYN|DIF|OR|XOR|AND|NOT|ANT)\(',t)); assert nodes==sizes[k],(nme,nodes,sizes[k])
     crow.append(r'%s&%s&%d&%s\\'%(nme if '$' in nme else r'\textsf{%s}'%nme,mean,nodes,tex(t)))
 CONNT='\n'.join(crow)
-bidrows=r'\\ '.join(r'$(%d,%d)$&%s&%d&%s'%(X,Y,M(X-Y),X+Y,{(0,0):'$S_0$',(0,1):'$S_{-1}$',(1,0):'$S_{+1}$',(1,1):r'$S_0$ (convention)'}[(X,Y)]) for X,Y in ((0,0),(0,1),(1,0),(1,1)))+r'\\'
+bidrows=r'\\ '.join(r'$(%d,%d)$&%s&%d&%s'%(X,Y,M(X-Y),X+Y,{(0,0):'$E_0$',(0,1):'$E_{-1}$',(1,0):'$E_{+1}$',(1,1):r'$E_0$ (convention)'}[(X,Y)]) for X,Y in ((0,0),(0,1),(1,0),(1,1)))+r'\\'
 
 def Tm(F): return tuple(tuple(F(a,b) for b in D) for a in D)
 def negM(Mx): return tuple(tuple(-x for x in r_) for r_ in Mx)
@@ -245,20 +245,21 @@ SETT=r'\\ '.join('%s&%s'%(a_,'&'.join(str(x) for x in v_)) for a_,v_ in SETROWS)
 TR=[('Lemma 1, Theorem 1 (parity, polarization)','chai_checker.py; check_c9_chain.py; chai_verify_v1_increments.py','identities.parity, identities.polarization; v1: parity and polarization at all nine pairs'),
 ('Theorem 2 (involution)','chai_checker.py; chai_verify_v1_increments.py','identities.involution_fixed_points'),
 ('Proposition 1 (minimal carrier), the three sections','chai_verify_v1_increments.py','chaiv1_increments_results.json (closure iteration, section vectors, involution test)'),
-('Remark 2 (table symmetry), Proposition 5 (fold), S14--S16','verify_direction_rotation.py; chai_verify_v1_increments.py','direction_rotation_results.json (%d tests, negative controls included); v1: clockwise rotation of the five tables, fold congruence'%DR_TESTS),
+('Remark 2 (table symmetry), Proposition 4 (fold), S14--S16','verify_direction_rotation.py; chai_verify_v1_increments.py','direction_rotation_results.json (%d tests, negative controls included); v1: clockwise rotation of the five tables, fold congruence'%DR_TESTS),
 ('Lemma 2, Theorems 3 and 4 (explicit terms)','chai_checker.py; chai_verify_v1_increments.py','paper_terms; DIF_NOT_complete_constructive; Z_n_from_five_operations; DIF_odd; v1: all 6561 functions of Z_2, all 19683 binary functions (Thm 3c), all 81 odd functions from DIF alone'),
 ('Theorem 5 (Boolean layer), Table III','chai_verify_v1_increments.py','v1: all 3888 functions of B_2 and 300 random functions of B_3 rebuilt; class sizes and the printed numbers of Table III'),
 ('Table II (layers)','chai_verify_v1_increments.py','v1: parity, range, zero-fixing, B-keeping and rho-keeping computed for the seven primitives and compared with the printed rows'),
 ('Theorem 3(b): $\\Z_n$ from five operations','chai_checker.py --full','closure SYN+DIF+OR+XOR+AND (6561 functions)'),
 ('Theorem 6: 40 of 127','chai_checker.py; classification_table.py; independent_free_constants.py; chai_verify_v1_increments.py','classification; classification_127.csv (per-subset, two methods plus an independent script); v1: the criterion agrees with the csv'),
-('Remark 3: 95 with constants','chai_checker.py; results_consts_*.json; verify_direction_rotation.py','free_constants; closure with free constants *; direction_rotation_results.json (terms, invariants, 127-subset criterion)'),
+('Proposition 5: 95 with constants','chai_checker.py; results_consts_*.json; verify_direction_rotation.py','free_constants; closure with free constants *; direction_rotation_results.json (terms, invariants, 127-subset criterion)'),
 ('Remark 1 (sign rule of AND)','verify_direction_rotation.py; chai_verify_v1_increments.py','direction_rotation_results.json; failure at (2,1) on {-2..2}'),
 ('Connectives as terms (S3), Proposition 3 ($K_3$)','chai_checker.py; chai_verify_v1_increments.py; this supplement','paper_terms; shortest_terms; every term evaluated by this generator; v1: MAX, MIN terms'),
 ('27 unary terms (S5)','chai_checker.py; independent_check.py','unary_catalogue.json; catalogue mismatches 0'),
+('NOZ and the chain; half and full adder; split of 127','check_additions.py','all assertions'),
 ('Difference lift (Prop. 6)','chai_checker.py; check_c9_chain.py; chai_verify_v1_increments.py','difference_lift; n=2 pairs enumerated'),
 ('2862 orbits (Prop. 7)','chai_checker.py; verify_direction_rotation.py; chai_verify_v1_increments.py','orbits; direction_rotation_results.json; v1: group of order 8, Burnside sum'),
 ('T9ID words','chai_checker.py; chai_verify_v1_increments.py; this supplement','T9ID_words'),
-('Table IV (closures with the constants), Remark 3','chai_verify_v1_increments.py; chai_checker.py --full-consts','results_consts_*.json (size and heights of the five closures); v1: the printed table against these files'),
+('Table IV (closures with the constants), Proposition 5','chai_verify_v1_increments.py; chai_checker.py --full-consts','results_consts_*.json (size and heights of the five closures); v1: the printed table against these files'),
 ('XY3 and G3 tables, hexaogram and bi-trigram symbols (S17)','verify_direction_rotation.py; this supplement','direction_rotation_results.json (S17 tests); every row asserted by the generator'),
 ('C9 three-slice selector (19683 functions)','check_c9_chain.py; chai_verify_v1_increments.py','all binary functions rebuilt as $U-V$ and as the term of Section VI; v1: Shannon/Post expansion on 500 random functions')]
 for k in ['identities','paper_terms','DIF_NOT_complete_constructive','Z_n_from_five_operations','DIF_odd','classification','free_constants','shortest_terms','difference_lift','orbits','T9ID_words']: assert k in res,k
@@ -439,7 +440,7 @@ The large closures (the $6561$, $3888$ and $19\,683$ binary functions as closure
 
 SEC19=r"""
 \section*{S19. Structure of \chai{}: the diagram of the earlier version}
-Figure S19 is the structure diagram of the earlier version of the paper, kept here because it shows the relations among the seven operations at a glance. Each arrow is a statement proved in the paper. Arrows from $(a,b)$ to $\SYN$ and $\DIF$: the pair $\Phi=(\SYN,\DIF)$ is an involution (Theorem~2). Vertical arrows labelled $\MAG$: folding the sum or the difference to its magnitude gives $\OR=\MAG\circ\SYN$ and $\XOR=\MAG\circ\DIF$. Arrows from $\OR$ and $\XOR$ to $\AND$: the polarization $\AND=\DIF(\OR,\XOR)$ (Theorem~1). Dashed double arrows: replacing the second argument $b$ by $\ANT(b)$ exchanges $\SYN\leftrightarrow\DIF$ and $\OR\leftrightarrow\XOR$, since $\SYN(a,b)=\DIF(a,\ANT(b))$ and $\OR(a,\ANT(b))=\XOR(a,b)$. The dotted rectangle is the zero-fixing clone $\Z$ ($f(0,\dots,0)=0$): the five binary operations stay inside it (Theorem~3a,b), while $\NOT$ is zero-breaking and, together with the five, gives all of $\Fone$ and $\Ftwo$ (Theorem~3c).
+Figure S19 is the structure diagram of the earlier version of the paper; Figure~1 of the present paper is its updated form. Each arrow is a statement proved in the paper. Arrows from $(a,b)$ to $\SYN$ and $\DIF$: the pair $\Phi=(\SYN,\DIF)$ is an involution (Theorem~2). Vertical arrows labelled $\MAG$: folding the sum or the difference to its magnitude gives $\OR=\MAG\circ\SYN$ and $\XOR=\MAG\circ\DIF$. Arrows from $\OR$ and $\XOR$ to $\AND$: the polarization $\AND=\DIF(\OR,\XOR)$ (Theorem~1). Dashed double arrows: replacing the second argument $b$ by $\ANT(b)$ exchanges $\SYN\leftrightarrow\DIF$ and $\OR\leftrightarrow\XOR$, since $\SYN(a,b)=\DIF(a,\ANT(b))$ and $\OR(a,\ANT(b))=\XOR(a,b)$. The dotted rectangle is the zero-fixing clone $\Z$ ($f(0,\dots,0)=0$): the five binary operations stay inside it (Theorem~3a,b), while $\NOT$ is zero-breaking and, together with the five, gives all of $\Fone$ and $\Ftwo$ (Theorem~3c).
 \begin{center}
 \resizebox{0.8\textwidth}{!}{%
 \begin{tikzpicture}[>=Stealth,font=\small,
@@ -474,7 +475,7 @@ doc=r'''\documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage{mathptmx}\usepackage[margin=2cm]{geometry}\usepackage{amsmath,amssymb,booktabs,longtable,array,pdflscape,hyperref}
 \hypersetup{hidelinks}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\D}{D}\newcommand{\Z}{\mathcal Z}\newcommand{\SYN}{\mathsf{SYN}}\newcommand{\DIF}{\mathsf{DIF}}\newcommand{\OR}{\mathsf{OR}}\newcommand{\XOR}{\mathsf{XOR}}\newcommand{\AND}{\mathsf{AND}}\newcommand{\NOT}{\mathsf{NOT}}\newcommand{\ANT}{\mathsf{ANT}}\newcommand{\MAX}{\mathsf{MAX}}\newcommand{\MIN}{\mathsf{MIN}}\newcommand{\MAG}{\mathsf{MAG}}\newcommand{\chai}{Chai}\newcommand{\Fone}{\mathcal F_1}\newcommand{\Ftwo}{\mathcal F_2}\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}\newcommand{\yang}{\rule{0.8em}{0.18ex}}\newcommand{\yin}{\rule{0.25em}{0.18ex}\hspace{0.3em}\rule{0.25em}{0.18ex}}\newcommand{\tri}[3]{\raisebox{-0.01ex}{\shortstack[c]{#1\\[-0.3ex]#2\\[-0.3ex]#3}}}\newcommand{\iv}[1]{[\![#1]\!]}
-\title{Chai: supplementary material\\[2pt]\large to ``Chai: A Signed Three-Valued Algebra from Parameterized Boolean Negation''}\author{Guangxian (Daway) Cai\\ Independent Researcher\\ ORCID: 0009-0003-2227-2162}\date{Supplement v1.0 for manuscript Chai2026v1}
+\title{Chai: supplementary material\\[2pt]\large to ``Chai: A Signed Three-Valued Algebra from Parameterized Boolean Negation''}\author{Guangxian (Daway) Cai\\ Independent Researcher\\ ORCID: 0009-0003-2227-2162}\date{Supplement v1.0 for manuscript chai\_ismvl2027\_v1.0}
 \begin{document}\maketitle
 This file is generated by \texttt{make\_supplement.py} from the results of \texttt{chai\_checker.py --full} and the other scripts of the package; it is not edited by hand, and the generator stops if any result file lacks data. Notation as in the paper; $-,0,+$ stand for $-1,0,+1$. The main paper contains the definitions, truth tables, and proofs of the arbitrary-arity generation theorems and of the completeness classification without primitive nullary constants. This supplement provides detailed finite closure data, additional term catalogues, and the computational evidence for the classification with nullary constants. Sections S0--S19 are cited from the paper as ``supplement Sn''; S14--S16 (quarter turn, complex table, folding, sign rule) and the constants case of S6 are checked by \texttt{verify\_direction\_rotation.py}; S17 reproduces the XY3 and G3 tables of the published divisional from their definitions, with hexaogram and bi-trigram symbols; S18 lists the checks added for this version (\texttt{chai\_verify\_v1\_increments.py}); S19 reproduces the structure diagram of the earlier version.
 
@@ -490,10 +491,10 @@ Classification, 40 of 127 (Thm.~6)&Post's and S\l upecki's completeness criteria
 Polarization $\AND=\DIF(\OR,\XOR)$ (Thm.~1)&Elementary inclusion--exclusion on $\{0,1\}$-valued functions.&The identity at the sign level on $\D$, with the parity lemma, and its failure on $\{-m,\dots,m\}$, $m\ge2$.\\
 Involution $\Phi=(\SYN,\DIF)$ (Thm.~2)&None specific.&Finite statement for this pair of operations; elementary.\\
 Sign rule of $\AND$ (Remark~1, S16)&$ab=\tfrac14\big((a+b)^2-(a-b)^2\big)$, so $\mathrm{sgn}(ab)=\mathrm{sgn}(|a+b|-|a-b|)$ on all integers (quarter-square multiplication).&Only that on $\D$ the squares can be folded to signs before the comparison (Thm.~1); not a general principle (fails on $\{-2,\dots,2\}$).\\
-Constants as nullary operations, 95 of 127 (Remark~3, S6)&The Post--S\l upecki criteria with constants; monotone operations and the relation $\varrho$ as invariants.&A short constructive proof for this signature (terms for $\NOT$ and $\ANT$ from $\SYN$ with one further operation) and the exact criterion; checked against the 127 subsets by a separate script.\\
+Constants as nullary operations, 95 of 127 (Proposition~5, S6)&The Post--S\l upecki criteria with constants; monotone operations and the relation $\varrho$ as invariants.&A short constructive proof for this signature (terms for $\NOT$ and $\ANT$ from $\SYN$ with one further operation) and the exact criterion; checked against the 127 subsets by a separate script.\\
 Quarter turn of the truth table (Remark~2, S14)&Rotating a matrix is precomposition of the function with a rotation of the argument grid; multiplication by $i$ is the quarter turn of the complex plane.&That for \chai{} the turn carries $\SYN\to\DIF\to-\SYN$, $\OR\leftrightarrow\XOR$, $\AND\to-\AND$; the link with the order-8 symmetry group and the parity of functions. Elementary.\\
 Complex table $\SYN+i\,\DIF$ (supplement only, S15)&$\mathrm{sgn}$ applied to both coordinates commutes with multiplication by $i$ (the dihedral symmetry of $\mathbb Z^2$).&The identification of the two tables with the saturated real and imaginary parts of $(1+i)\overline{(a+ib)}$, and with the sum and difference views of a BID. Elementary.\\
-Folding is not a quotient (Prop.~5); simplicity and the rest of S16 (supplement only)&A functionally complete (primal) finite algebra with constants has no nontrivial congruence, subalgebra or automorphism; standard.&The exact list of the operations that respect $\ker\MAG$ (only $\AND,\ANT$), the folded complex table, and the Boolean/set readings. Elementary; the set statements are classical.\\
+Folding is not a quotient (Prop.~4); simplicity and the rest of S16 (supplement only)&A functionally complete (primal) finite algebra with constants has no nontrivial congruence, subalgebra or automorphism; standard.&The exact list of the operations that respect $\ker\MAG$ (only $\AND,\ANT$), the folded complex table, and the Boolean/set readings. Elementary; the set statements are classical.\\
 $K_3$, $L_3$ as terms (Prop.~3, S3)&Completeness implies that every function is a term.&Explicit minimal terms of familiar connectives, found by exhaustive search (S3, S5).\\
 Difference lift, orbit count (Section VI, Prop.~6 and 7)&Elementary counting and Burnside's lemma.&The counts for this setting. The XY3/G3/C9 layers themselves are described in the published divisional CN~122173050~A and are background.\\
 \bottomrule\end{longtable}\end{center}
@@ -505,6 +506,8 @@ operation & commutative & assoc.\ failures & idempotent & identity & absorbing\\
 '''+LAWS+r'''
 \bottomrule\end{tabular}\end{center}
 Left-distributive pairs $(f,g)$, meaning $f(a,g(b,c))=g(f(a,b),f(a,c))$ for all $a,b,c$, among these seven operations: '''+LDT+r'''.
+
+\textbf{Further remarks.} Since $\SYN,\DIF,\OR,\XOR$ are not associative, an $n$-ary sum is defined as $\mathrm{sgn}\sum_ia_i$. The derived operation $\mathsf{NOZ}(a,b)=\mathrm{sgn}(a^2+b^2)$ (paper, Section~III) is commutative and associative, not idempotent.
 
 \section*{S2. The pseudocomplement $\NOT$}
 On $\{0,+1\}$, $\NOT(x)=1-x$ is the Boolean complement. On $\D$, $\NOT(a)=\min\{x\in\{0,+1\}:\MAX(a,x)=+1\}$: it is the least Boolean element that joins $a$ to $+1$, so $\NOT(-1)=\NOT(0)=+1$ and $\NOT(+1)=0$. It is a \emph{relative} dual pseudocomplement (relative to the sublattice $\{0,+1\}$), not a pseudocomplement of $\D$, and $\NOT\circ\NOT=[0,0,+1]\neq\mathrm{id}$.
@@ -530,6 +533,8 @@ All of these tables are asserted by the generator against the intended functions
 \bottomrule\end{longtable}\end{center}
 The standard connectives are terms, not primitives, and the primitives differ from them: $\NOT(0)=+1\neq\ANT(0)=0$, $\AND(-1,-1)=+1\neq\min(-1,-1)=-1$, and $\OR$ is not the lattice join. The $K_3$ and $L_3$ implications differ only at $(0,0)$ ($U\to U$ is $U$ in $K_3$ and $T$ in $L_3$).
 
+Boolean compatibility alone does not single out \chai{}: $\{-1,+1\}$ is closed under $\ANT,\mathsf{MIN},\mathsf{MAX}$ but not under $\SYN$, whereas the Boolean carrier of \chai{} is $\{0,+1\}$.
+
 \section*{S4. Generation heights}
 Closure of the binary slice $\D^{\D^2}$: number of new functions at heights $0,1,2,\dots$ (the two projections, and in the last six rows also the three constants, are at height $0$). Produced by \texttt{chai\_checker.py --full} and \texttt{--full-consts}; the logs are \texttt{full\_run.log} and \texttt{consts\_*.log}.
 \begin{center}\small\begin{tabular}{lrl}\toprule
@@ -548,7 +553,7 @@ Code: digits $0,1,2$ for $0,+1,-1$, listing $g(-1),g(0),g(+1)$, prefix \texttt{0
 \end{landscape}
 
 \section*{S6. Classification of all 127 nonempty subsets}
-For each subset: complete without nullary constants (Theorem~6) and its certificate of incompleteness (an invariant shared by all its operations), and complete when $0,+1,-1$ are nullary operations (Remark~3 of the paper) with the reason if not. The criterion of Proposition~6 (the subset contains $\DIF$, or contains $\SYN$ and one more operation) reproduces the last two columns on all $127$ subsets (checked by \texttt{verify\_direction\_rotation.py}); the proof certificates are: a monotone-operations argument for $\{\SYN\}$ and preservation of $\varrho$ (S7) for the subsets of $\{\OR,\XOR,\AND,\NOT,\ANT\}$. Both columns were computed by two methods that agree on every subset (\texttt{classification\allowbreak\_127.csv}, \texttt{classification\allowbreak\_table.py}), and by a third script (\texttt{independent\allowbreak\_free\allowbreak\_constants.py}).
+For each subset: complete without nullary constants (Theorem~6) and its certificate of incompleteness (an invariant shared by all its operations), and complete when $0,+1,-1$ are nullary operations (Proposition~5 of the paper) with the reason if not. The criterion of Proposition~5 (the subset contains $\DIF$, or contains $\SYN$ and one more operation) reproduces the last two columns on all $127$ subsets (checked by \texttt{verify\_direction\_rotation.py}); the proof certificates are: a monotone-operations argument for $\{\SYN\}$ and preservation of $\varrho$ (S7) for the subsets of $\{\OR,\XOR,\AND,\NOT,\ANT\}$. Both columns were computed by two methods that agree on every subset (\texttt{classification\allowbreak\_127.csv}, \texttt{classification\allowbreak\_table.py}), and by a third script (\texttt{independent\allowbreak\_free\allowbreak\_constants.py}).
 \begin{center}\scriptsize\begin{longtable}{rlcp{3.9cm}cp{3.9cm}}
 \toprule \#&subset&no const.&certificate&with const.&reason\\\midrule\endhead
 '''+CLS+r'''
@@ -561,7 +566,7 @@ For each subset: complete without nullary constants (Theorem~6) and its certific
 Here $\varrho=\{(a,b)\in\D^2:ab\ge0\}$ has $7$ elements and an operation preserves it if it maps every $k$-tuple of pairs of $\varrho$ to a pair of $\varrho$ (checked over the $7^2$ or $7$ cases); the constants $c\in\D$ preserve it because $(c,c)\in\varrho$. Witnesses: $\DIF(0,+1)=-1\notin\{0,+1\}$; $(+1,0),(0,-1)\in\varrho$ but $(\SYN(+1,0),\SYN(0,-1))=(+1,-1)\notin\varrho$.
 
 \section*{S8. The four BID states, involution, difference lift and orbits}
-The four states of a BID $(X,Y)$ with the difference view $d=X-Y$, the sum view $c=X+Y$ and the total selector of Section~VI of the paper ($S_c$ is the one-hot branch selector; $(1,1)$ goes to $S_0$ by convention):
+The four states of a BID $(X,Y)$ with the difference view $d=X-Y$, the sum view $c=X+Y$ and the total selector of Section~VI of the paper ($E_c$ is the one-hot branch selector; $(1,1)$ goes to $E_0$ by convention):
 \begin{center}\small\begin{tabular}{cccc}\toprule $(X,Y)$&$d$&$c$&selector\\\midrule
 '''+bidrows+r'''
 \bottomrule\end{tabular}\end{center}
@@ -599,5 +604,5 @@ Environment: Python '''+env_['python']+r''', numpy '''+env_['numpy']+r'''; the f
 Generative AI tools, including ChatGPT by OpenAI, Claude by Anthropic, and Gemini by Google, were used to assist with language editing, to discuss candidate proof formulations, and to develop and review the verification scripts described in this supplement. The author independently checked the mathematical arguments, the cited sources and the computational results, and accepts responsibility for the final content.
 '''%runtime+SEC1416+SEC17+SEC18+SEC19+'\n\\end{document}\n'
 doc=doc.replace('--full','-{}-full')
-open(P('chai2026v1_supplement.tex'),'w',encoding='utf-8').write(doc)
-print('wrote chai2026v1_supplement.tex')
+open(P('chai_ismvl2027_v1_supplement.tex'),'w',encoding='utf-8').write(doc)
+print('wrote chai_ismvl2027_v1_supplement.tex')

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Checks of the statements of the Chai paper (Chai2026v1) that are new or re-worded relative to the earlier verified packages:
+"""Checks of the statements of the Chai paper (chai_ismvl2027) that are new or re-worded relative to the earlier verified packages:
 the derivation of Section II, the printed tables, and the explicit constructions of Lemma 2 and Theorems 3-5, evaluated on every binary
 function of the classes (not only sampled).  Standard library only; writes chaiv1_increments_results.json.
-Run: python3 -I chai_verify_v1_increments.py [path/to/Chai2026v1_EN.tex]   (default ../paper/Chai2026v1_EN.tex when present)"""
+Run: python3 -I chai_verify_v1_increments.py [path/to/chai_ismvl2027_v1.tex]   (default ../paper/chai_ismvl2027_v1.tex when present)"""
 import itertools, re, sys, random
 D=(-1,0,1); sg=lambda x:(x>0)-(x<0); fo=lambda x:int(x!=0)
 SYN=lambda a,b:sg(a+b); DIF=lambda a,b:sg(a-b); OR=lambda a,b:fo(a+b); XOR=lambda a,b:fo(a-b)
@@ -334,8 +334,8 @@ def props(name,f,binary=True):
     if binary: keeprho=all(rho((f(p[0],q[0]),f(p[1],q[1]))) for p in R for q in R)
     else: keeprho=all(rho((f(p[0]),f(p[1]))) for p in R)
     return ('odd' if odd_ else ('even' if all(f(-a,-b)==f(a,b) for a,b in P2) else 'neither')) if binary else ('odd' if odd_ else ('even' if all(f(-a)==f(a) for a in D) else 'neither')), ('D' if -1 in out else 'B'), fixes0, keepB, keeprho
-if len(sys.argv)>1 or os.path.exists('../paper/Chai2026v1_EN.tex'):
-    path=sys.argv[1] if len(sys.argv)>1 else '../paper/Chai2026v1_EN.tex'
+if len(sys.argv)>1 or os.path.exists('../paper/chai_ismvl2027_v1.tex'):
+    path=sys.argv[1] if len(sys.argv)>1 else '../paper/chai_ismvl2027_v1.tex'
     t=open(path).read(); seg=t[t.index(r'\label{tab:layers}'):]; seg=seg[:seg.index(r'\end{tabular}')]
     exp={}
     for line in seg.split(r'\\'):
@@ -353,8 +353,8 @@ if len(sys.argv)>1 or os.path.exists('../paper/Chai2026v1_EN.tex'):
 ok(DIF(0,1)==-1 and -1 not in (0,1),'Theorem 6 witness: DIF(0,+1)=-1 is not in B')
 ok(rho((1,0)) and rho((0,1)) and (DIF(1,0),DIF(0,1))==(1,-1) and not rho((1,-1)),'Theorem 6 witness: DIF does not preserve rho')
 ok(len(R)==7 and len(R)**2==49,'rho has 7 elements, 7^2 pairs checked')
-if len(sys.argv)>1 or os.path.exists('../paper/Chai2026v1_EN.tex'):
-    tt=open(sys.argv[1] if len(sys.argv)>1 else '../paper/Chai2026v1_EN.tex').read()
+if len(sys.argv)>1 or os.path.exists('../paper/chai_ismvl2027_v1.tex'):
+    tt=open(sys.argv[1] if len(sys.argv)>1 else '../paper/chai_ismvl2027_v1.tex').read()
     k=tt.index(r'\label{tab:consts}'); seg4=tt[k:tt.index(r'\end{tabular}',k)]
     hdr=re.search(r'\$\\SYN\$ with:\s*&(.*?)\\\\',seg4); row=re.search(r'size / height\s*&(.*?)\\\\',seg4)
     names=re.findall(r'\\(OR|XOR|AND|NOT|ANT)',hdr.group(1)); cells=[c.strip() for c in row.group(1).split('&')]
